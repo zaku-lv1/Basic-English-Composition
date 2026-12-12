@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基礎英作文問題精講 暗唱トレーナー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@400;500;600&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f3f0ec;
+            color: #1c1917;
+        }
+        .font-mincho {
+            font-family: 'Shippori Mincho', serif;
+        }
+        .font-writing {
+            font-family: 'Playfair Display', serif;
+        }
+        /* 表紙特徴の「Writing」最後のgのピンク装飾 */
+        .writing-g {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .writing-g::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 2px;
+            right: 2px;
+            height: 36%;
+            background-color: #f4cccc;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        /* 表紙特徴の右・下L字型深紅フレーム */
+        .book-frame {
+            border-right: 18px solid #b83b3a;
+            border-bottom: 18px solid #b83b3a;
+            border-top: 1px solid #e5e0d8;
+            border-left: 1px solid #e5e0d8;
+        }
+        @media (max-width: 640px) {
+            .book-frame {
+                border-right-width: 12px;
+                border-bottom-width: 12px;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden-screen {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Main Book-Styled Container -->
+    <div class="w-full max-w-2xl bg-white rounded-tl-xl rounded-tr-sm rounded-bl-sm shadow-2xl overflow-hidden flex flex-col relative book-frame min-h-[540px]">
+
+        <!-- ==================== HOME / MENU SCREEN ==================== -->
+        <div id="screen-menu" class="flex-1 flex flex-col p-6 sm:p-8 fade-in relative">
+            
+            <!-- Top Section: Cover-Inspired Header -->
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h1 class="font-mincho leading-tight tracking-tight">
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-[#b83b3a]">基礎</span>
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-[#1c1917] mt-0.5">英作文</span>
+                        <span class="block text-2xl sm:text-3xl font-bold text-[#1c1917] mt-1">問題精講</span>
+                    </h1>
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <span class="bg-[#b83b3a] text-white text-xs font-bold px-2.5 py-0.5 tracking-wider">3訂版</span>
+                        <span class="text-xs sm:text-sm font-mincho text-stone-700 font-semibold">暗唱用英文 全148題 トレーナー</span>
+                    </div>
+                </div>
+
+                <!-- Right-Top Smartphone Audio Badge (Cover Motif) -->
+                <div class="flex flex-col items-center shrink-0 ml-2">
+                    <div class="w-12 h-20 bg-[#1c1917] rounded-lg p-1 flex flex-col justify-between shadow-md relative">
+                        <div class="bg-[#fef08a] text-[#1c1917] flex-1 rounded-sm flex items-center justify-center p-0.5 text-center leading-tight font-bold text-[10px]" style="writing-mode: vertical-rl;">
+                            解答例の<br>音声付
+                        </div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-stone-500 mx-auto mt-1"></div>
+                    </div>
+                    <button id="btn-open-list" class="mt-2 bg-[#b83b3a] hover:bg-[#9e302f] text-white text-[11px] font-bold px-2.5 py-1 rounded shadow-sm transition flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        例文一覧
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Summary Bar -->
+            <div class="bg-stone-50 border border-stone-200 rounded-lg p-3 mb-5">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                    <span class="text-stone-700">学習進捗（全148題）</span>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[#b83b3a]" id="stat-wrong-count">要復習: 0問</span>
+                        <span class="text-emerald-700" id="stat-mastered-count">正解済: 0 / 148</span>
+                    </div>
+                </div>
+                <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden flex">
+                    <div id="progress-bar-mastered" class="bg-emerald-600 h-full transition-all duration-300" style="width: 0%"></div>
+                    <div id="progress-bar-wrong" class="bg-[#b83b3a] h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Settings Form -->
+            <div class="space-y-4 flex-1 z-10">
+                <!-- Quick Section Preset -->
+                <div>
+                    <label class="block text-xs font-bold text-[#b83b3a] mb-1 tracking-wider">単元・パートから範囲を自動セット</label>
+                    <select id="setting-section" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm font-medium text-[#1c1917] bg-white focus:outline-none focus:border-[#b83b3a] focus:ring-2 focus:ring-[#b83b3a]/20">
+                        <option value="all">全範囲（K001 〜 R148 / 全148題）</option>
+                        <option value="K001-K100">【第1部】基礎構文 100（K001 〜 K100）</option>
+                        <option value="R101-R148">【第2部】論理表現 48（R101 〜 R148）</option>
+                        <optgroup label="基礎構文 100（単元別）">
+                            <option value="K001-K012">1. 主語の決定（K001 〜 K012）</option>
+                            <option value="K013-K024">2. 時制の決定（K013 〜 K024）</option>
+                            <option value="K025-K034">3. 時間の表現（K025 〜 K034）</option>
+                            <option value="K035-K040">4. 助動詞が中心の表現（K035 〜 K040）</option>
+                            <option value="K041-K055">5. 動詞が中心の表現（K041 〜 K055）</option>
+                            <option value="K056-K065">6. 関係詞と間接疑問文（K056 〜 K065）</option>
+                            <option value="K066-K100">7. 目的・理由・否定・譲歩・仮定・比較など（K066 〜 K100）</option>
+                        </optgroup>
+                        <optgroup label="論理表現 48（単元別）">
+                            <option value="R101-R104">1. 立場を表明する（R101 〜 R104）</option>
+                            <option value="R105-R110">2. 利点と欠点を述べる（R105 〜 R110）</option>
+                            <option value="R111-R116">3. 理由を述べる（R111 〜 R116）</option>
+                            <option value="R117-R120">4. 譲歩のあとに主張を述べる（R117 〜 R120）</option>
+                            <option value="R121-R123">5. 具体例を述べる（R121 〜 R123）</option>
+                            <option value="R124-R126">6. 対比する・類似点を述べる（R124 〜 R126）</option>
+                            <option value="R127-R129">7. 相違点を述べる（R127 〜 R129）</option>
+                            <option value="R130-R130">8. 結論を述べる（R130）</option>
+                            <option value="R131-R139">9. グラフや表を説明する（R131 〜 R139）</option>
+                            <option value="R140-R143">10. 尊敬する人・印象に残った経験など（R140 〜 R143）</option>
+                            <option value="R144-R148">11. 希望や夢や実現困難な願望を述べる（R144 〜 R148）</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Custom Range Selection -->
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 mb-1">問題番号で細かく範囲指定</label>
+                    <div class="flex items-center gap-2">
+                        <select id="setting-range-start" class="flex-1 border border-stone-300 rounded-lg p-2.5 text-sm font-bold text-[#1c1917] bg-white focus:outline-none focus:border-[#b83b3a]"></select>
+                        <span class="text-stone-500 font-bold">〜</span>
+                        <select id="setting-range-end" class="flex-1 border border-stone-300 rounded-lg p-2.5 text-sm font-bold text-[#1c1917] bg-white focus:outline-none focus:border-[#b83b3a]"></select>
+                    </div>
+                    <p id="range-error" class="text-[#b83b3a] text-xs mt-1 hidden font-bold">※ 開始番号は終了番号以下にしてください。</p>
+                </div>
+
+                <!-- Count & Mode Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">出題数</label>
+                        <select id="setting-count" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm font-bold text-[#1c1917] bg-white focus:outline-none focus:border-[#b83b3a]">
+                            <option value="all" selected>範囲内すべて</option>
+                            <option value="5">5問</option>
+                            <option value="10">10問</option>
+                            <option value="20">20問</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">出題順序</label>
+                        <select id="setting-mode" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm font-bold text-[#1c1917] bg-white focus:outline-none focus:border-[#b83b3a]">
+                            <option value="weakness">復習優先（苦手・未出題を優先）</option>
+                            <option value="sequential">番号順（K001から順に）</option>
+                            <option value="random">ランダム</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="btn-start" class="mt-6 w-full bg-[#b83b3a] hover:bg-[#9c2e2d] active:scale-[0.99] text-white font-bold py-3.5 rounded-lg transition duration-150 shadow-md tracking-widest text-base sm:text-lg z-10">
+                トレーニング開始
+            </button>
+
+            <!-- Cover Bottom Motif: "Writing" & Reset Link -->
+            <div class="mt-5 pt-2 flex items-end justify-between select-none">
+                <button id="btn-reset-confirm" class="text-xs text-stone-400 hover:text-[#b83b3a] underline transition">
+                    学習記録をリセット
+                </button>
+                <div class="font-writing text-4xl sm:text-5xl text-[#1c1917] tracking-tight leading-none pr-1">
+                    Writin<span class="writing-g">g</span>
+                </div>
+            </div>
+
+            <!-- Custom Reset Confirmation Banner (No window.confirm) -->
+            <div id="reset-banner" class="hidden mt-3 p-3 bg-red-50 border border-[#b83b3a]/30 rounded-lg flex items-center justify-between text-xs">
+                <span class="font-bold text-[#b83b3a]">これまでの学習記録をすべて消去しますか？</span>
+                <div class="flex gap-2">
+                    <button id="btn-reset-execute" class="bg-[#b83b3a] text-white font-bold px-3 py-1 rounded">消去する</button>
+                    <button id="btn-reset-cancel" class="bg-stone-200 text-stone-700 font-bold px-3 py-1 rounded">キャンセル</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== QUIZ SCREEN ==================== -->
+        <div id="screen-quiz" class="flex-1 flex flex-col p-6 sm:p-8 hidden-screen fade-in">
+            <!-- Top Navigation & Status -->
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-stone-200">
+                <button id="btn-quit" class="text-xs font-bold text-stone-500 hover:text-[#b83b3a] flex items-center gap-1 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    中断して戻る
+                </button>
+                <div class="flex items-center gap-2">
+                    <span id="quiz-progress" class="text-xs font-bold text-stone-600 bg-stone-100 px-3 py-1 rounded-full">1 / 10</span>
+                    <span id="quiz-id" class="text-xs font-bold text-white bg-[#b83b3a] px-2.5 py-1 rounded tracking-wider">K001</span>
+                </div>
+            </div>
+
+            <!-- Category Tag -->
+            <div class="mb-2">
+                <span id="quiz-category" class="text-xs font-bold text-[#b83b3a] bg-[#b83b3a]/10 px-2.5 py-0.5 rounded">1. 主語の決定</span>
+            </div>
+
+            <!-- Japanese Prompt -->
+            <div class="bg-stone-50 border-l-4 border-[#b83b3a] p-4 rounded-r-lg mb-4">
+                <p id="quiz-ja" class="text-base sm:text-lg font-bold text-[#1c1917] leading-relaxed"></p>
+            </div>
+
+            <!-- Hint Area -->
+            <div class="mb-3 flex items-center justify-between">
+                <button id="btn-hint" class="text-xs font-bold text-stone-600 hover:text-[#b83b3a] bg-stone-100 hover:bg-stone-200 px-3 py-1.5 rounded-md transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    ヒントを表示（語数・頭文字）
+                </button>
+                <span class="text-[11px] text-stone-400">Enterキーで判定 / 次へ</span>
+            </div>
+            <div id="quiz-hint-box" class="hidden mb-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm font-mono text-amber-900 break-words"></div>
+
+            <!-- Input Textarea (Supports longer R-series sentences comfortably) -->
+            <div class="mb-4">
+                <textarea id="quiz-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに英文を一字一句正確に入力してください..." class="w-full border-2 border-stone-300 rounded-lg p-3.5 text-base sm:text-lg focus:outline-none focus:border-[#b83b3a] focus:ring-4 focus:ring-[#b83b3a]/15 transition font-mono text-[#1c1917] resize-none"></textarea>
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="quiz-feedback" class="hidden rounded-lg p-4 mb-4 border">
+                <div class="flex items-center justify-between mb-2">
+                    <p id="feedback-title" class="font-bold text-base sm:text-lg"></p>
+                    <button id="btn-speak" class="bg-white hover:bg-stone-100 text-[#1c1917] border border-stone-300 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#b83b3a]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
+                        音声を聞く
+                    </button>
+                </div>
+                
+                <!-- Diff View when incorrect -->
+                <div id="feedback-diff-container" class="hidden mb-2 text-xs sm:text-sm">
+                    <p class="text-stone-500 font-bold mb-1">あなたの解答（赤字＝不一致箇所）：</p>
+                    <div id="feedback-diff" class="font-mono bg-white p-2.5 rounded border border-red-200 break-words leading-relaxed"></div>
+                </div>
+
+                <div class="text-xs sm:text-sm">
+                    <p class="text-stone-500 font-bold mb-1">解答例：</p>
+                    <p id="feedback-correct-answer" class="font-mono font-bold text-base text-[#1c1917] bg-white p-2.5 rounded border border-stone-200 break-words leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-auto pt-2 flex gap-3">
+                <button id="btn-check" class="flex-1 bg-[#b83b3a] hover:bg-[#9c2e2d] text-white font-bold py-3.5 rounded-lg transition duration-150 text-base sm:text-lg tracking-widest shadow-md">
+                    判定する
+                </button>
+                <button id="btn-next" class="hidden flex-1 bg-[#1c1917] hover:bg-stone-800 text-white font-bold py-3.5 rounded-lg transition duration-150 text-base sm:text-lg tracking-widest shadow-md">
+                    次の問題へ
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== RESULT SCREEN ==================== -->
+        <div id="screen-result" class="flex-1 flex flex-col p-6 sm:p-8 hidden-screen fade-in">
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold text-[#b83b3a] tracking-widest uppercase">Session Complete</span>
+                <h2 class="font-mincho text-3xl font-extrabold text-[#1c1917] mt-1 mb-3">トレーニング完了</h2>
+                <div class="inline-block bg-[#b83b3a] text-white px-7 py-2.5 rounded-full shadow-md">
+                    <p id="result-score" class="text-xl font-bold tracking-wider"></p>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto mb-6 max-h-[320px] pr-1">
+                <h3 class="font-bold text-[#1c1917] text-sm sm:text-base mb-3 border-b-2 border-[#b83b3a] pb-1.5 flex items-center justify-between" id="mistakes-title">
+                    間違えた問題の復習
+                </h3>
+                <ul id="mistakes-list" class="space-y-3">
+                    <!-- Mistakes populated here -->
+                </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="btn-retry-mistakes" class="hidden flex-1 bg-[#b83b3a] hover:bg-[#9c2e2d] text-white font-bold py-3.5 rounded-lg transition shadow-md tracking-wider text-sm sm:text-base">
+                    間違えた問題だけ再挑戦
+                </button>
+                <button id="btn-home" class="flex-1 bg-[#1c1917] hover:bg-stone-800 text-white font-bold py-3.5 rounded-lg transition shadow-md tracking-wider text-sm sm:text-base">
+                    トップ画面に戻る
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== REFERENCE LIST MODAL ==================== -->
+    <div id="modal-list" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white w-full max-w-3xl max-h-[88vh] rounded-xl shadow-2xl flex flex-col overflow-hidden border-t-8 border-[#b83b3a]">
+            <div class="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+                <div>
+                    <h2 class="font-mincho text-xl font-bold text-[#1c1917]">暗唱用英文 全148題 一覧</h2>
+                    <p class="text-xs text-stone-500">スピーカーボタンで解答例の音声を再生できます</p>
+                </div>
+                <button id="btn-close-list" class="p-2 text-stone-500 hover:text-[#b83b3a] rounded-lg hover:bg-stone-200 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="p-3 sm:p-4 border-b border-stone-200 flex flex-col sm:flex-row gap-2 bg-white">
+                <input type="text" id="list-search" placeholder="日本語・英語・番号(K001, R101など)で検索..." class="flex-1 border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#b83b3a]">
+                <select id="list-filter" class="border border-stone-300 rounded-lg px-3 py-2 text-sm font-bold text-[#1c1917] bg-white">
+                    <option value="all">すべて表示 (148題)</option>
+                    <option value="K">基礎構文 100 (K001〜K100)</option>
+                    <option value="R">論理表現 48 (R101〜R148)</option>
+                    <option value="wrong">要復習（間違えた問題）のみ</option>
+                </select>
+            </div>
+
+            <!-- List Content -->
+            <div id="list-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-stone-50/50">
+                <!-- Items rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Complete Dataset (148 Sentences: K001-K100, R101-R148)
+        // ==========================================
+        const rawDataset = [
+            // --- 基礎構文 100: 1. 主語の決定 (K001~K012) ---
+            { id: "K001", cat: "1. 主語の決定", ja: "最近，公共交通機関でお年寄りに席を譲らない若者が多い。", en: "These days, many young people do not offer their seats to the elderly on public transportation." },
+            { id: "K002", cat: "1. 主語の決定", ja: "さまざまなアプリをスマートフォンに入れている人は多いが，これを正しく利用する方法を知っている人は少ない。", en: "Many people have various apps on their phones, but few know the right way to use them." },
+            { id: "K003", cat: "1. 主語の決定", ja: "宗教を信じない人の数が急速に増えている。", en: "The number of people who do not believe in religion is rapidly increasing." },
+            { id: "K004", cat: "1. 主語の決定", ja: "こんな不思議な現象がなぜ起きているのか，多くの人が頭を抱えている。", en: "Many people wonder why there is such a strange phenomenon." },
+            { id: "K005", cat: "1. 主語の決定", ja: "シドニーは東京のおよそ8,000km南にある。", en: "Sydney is almost eight thousand kilometers south of Tokyo." },
+            { id: "K006", cat: "1. 主語の決定", ja: "琵琶湖は私の家から歩いてほんの5分の距離の所にある。", en: "Lake Biwa is only a five-minute walk from my home." },
+            { id: "K007", cat: "1. 主語の決定", ja: "欲しい物を買う余裕がない場合には，その物なしで暮らさなければならない。", en: "When you cannot afford to buy the thing you want, you have to do without it." },
+            { id: "K008", cat: "1. 主語の決定", ja: "私たちの健康にとって，歯は大切な役割を果たしている。", en: "Teeth play an important role in keeping us healthy." },
+            { id: "K009", cat: "1. 主語の決定", ja: "夏休みが始まってすぐに宿題を片付ける人もいれば，新学期の始まる直前に慌ててやる人もいる。", en: "Some students finish their homework as soon as the summer vacation begins, while others complete it in a hurry right before the new school term starts." },
+            { id: "K010", cat: "1. 主語の決定", ja: "その国では，経済的に貧しいため3人に1人は小学校を卒業することができない。", en: "In that country, one out of three children cannot graduate from elementary school because their families are poor." },
+            { id: "K011", cat: "1. 主語の決定", ja: "私たちは地球の表面の約4分の3が水で覆われていることを忘れがちだ。", en: "We tend to forget that about three quarters of the surface of the earth is covered with water." },
+            { id: "K012", cat: "1. 主語の決定", ja: "その美しい港には何十隻もの漁船があった。", en: "There were dozens of fishing boats in that beautiful harbor." },
+
+            // --- 基礎構文 100: 2. 時制の決定 (K013~K024) ---
+            { id: "K013", cat: "2. 時制の決定", ja: "時々寝坊して，朝ご飯を食べる時間がない。", en: "I sometimes get up late and do not have time to eat breakfast." },
+            { id: "K014", cat: "2. 時制の決定", ja: "先週，ベンにノートを貸したんだが，まだ返してくれないんだ。", en: "Last week, I lent Ben my notebook, but he has not returned it yet." },
+            { id: "K015", cat: "2. 時制の決定", ja: "私はタロウさんを彼が子どもの頃から知っている。", en: "I have known Taro since he was a child." },
+            { id: "K016", cat: "2. 時制の決定", ja: "あなたにお目にかかってから20年になりますが，あまり変わっておられません。", en: "It has been 20 years since I first met you, but you have not changed much." },
+            { id: "K017", cat: "2. 時制の決定", ja: "私はまだ北海道へ行ったことがないので，この夏にはぜひ行きたいと思っている。", en: "I have never been to Hokkaido, so I would like to go this summer." },
+            { id: "K018", cat: "2. 時制の決定", ja: "これは私が今まで釣ったうちで一番大きな魚だ。", en: "This is the biggest fish that I have ever caught." },
+            { id: "K019", cat: "2. 時制の決定", ja: "過去10年間で物価は5%上昇した。", en: "Commodity prices have risen by 5 percent over the last 10 years." },
+            { id: "K020", cat: "2. 時制の決定", ja: "子どもの頃，父親の仕事の都合で何度か引っ越したことがある。", en: "When I was a child, we moved several times because of my father's job." },
+            { id: "K021", cat: "2. 時制の決定", ja: "私が今朝，駅に着いたときにはいつも乗る7時の電車はすでに出ていた。", en: "When I got to the station this morning, the 7:00 train I usually take had already left." },
+            { id: "K022", cat: "2. 時制の決定", ja: "先生は私たちに，その学級会は明日に延期してはどうかと提案した。", en: "The teacher suggested that we postpone the class meeting until the next day." },
+            { id: "K023", cat: "2. 時制の決定", ja: "当日もし雨になりましたら，ダンスコンクールは体育館で行われます。", en: "If it rains on that day, the dance competition will be held in the gym." },
+            { id: "K024", cat: "2. 時制の決定", ja: "私が彼女にどんなプレゼントをあげたのかと，彼は私に尋ねた。", en: "He asked me what kind of present I had given to her." },
+
+            // --- 基礎構文 100: 3. 時間の表現 (K025~K034) ---
+            { id: "K025", cat: "3. 時間の表現", ja: "今日は友達が3年ぶりに会いに来るので，4時までには家に帰らないといけない。", en: "I have to get home by four because today a friend is coming to see me for the first time in three years." },
+            { id: "K026", cat: "3. 時間の表現", ja: "彼は遅くとも5時までには来ると私に言った。", en: "He told me that he would come by five at the latest." },
+            { id: "K027", cat: "3. 時間の表現", ja: "山田先生はお風呂に入るのに毎日2時間以上かける。", en: "Mr. Yamada spends over two hours taking a bath every day." },
+            { id: "K028", cat: "3. 時間の表現", ja: "ここから最寄りのコンビニまで約1キロあり，歩いて15分ほどかかる。", en: "It is about one kilometer from here to the nearest convenience store and it takes about 15 minutes to walk there." },
+            { id: "K029", cat: "3. 時間の表現", ja: "驚いたことに，ついさっきまで妻がいた所に，1匹のキツネが座っていたのだ。", en: "To my surprise, a fox was sitting where my wife had been just a moment before." },
+            { id: "K030", cat: "3. 時間の表現", ja: "私が彼に会ったのは，私がロンドンに発つ3日前だった。", en: "I met him three days before I left for London." },
+            { id: "K031", cat: "3. 時間の表現", ja: "幸い，火事は大事に至らぬうちに消し止められた。", en: "Fortunately, the fire was put out before it could get out of control." },
+            { id: "K032", cat: "3. 時間の表現", ja: "教授は5分程度で研究室に戻ってくると言った。", en: "The professor said that he would come back to the laboratory in about five minutes." },
+            { id: "K033", cat: "3. 時間の表現", ja: "彼はまだ20代前半だが，年の割には大人びて見える。", en: "He is still in his early twenties, but he looks old for his age." },
+            { id: "K034", cat: "3. 時間の表現", ja: "19世紀になってようやくその正体が突き止められた。", en: "It was only in the 19th century that we understood what it really was." },
+
+            // --- 基礎構文 100: 4. 助動詞が中心の表現 (K035~K040) ---
+            { id: "K035", cat: "4. 助動詞が中心の表現", ja: "私の帰りが遅くなると，父がいつもバス停まで迎えに来てくれた。", en: "My father always used to come to the bus stop to meet me when I was late coming home." },
+            { id: "K036", cat: "4. 助動詞が中心の表現", ja: "図書館は思ったより混んでいたが，何とか空いた席を見つけることができた。", en: "The library was more crowded than I had expected, but I managed to find an empty seat." },
+            { id: "K037", cat: "4. 助動詞が中心の表現", ja: "彼女の言葉を聞いて彼女に同情せずにはいられなかった。", en: "I could not help feeling sorry for her when I heard what she said." },
+            { id: "K038", cat: "4. 助動詞が中心の表現", ja: "勉強に集中するためには休息と睡眠が必要だ。", en: "You need to rest and sleep enough in order to concentrate on studying." },
+            { id: "K039", cat: "4. 助動詞が中心の表現", ja: "そのサッカーの試合を観に行きたいなら，少なくとも1か月前には予約したほうがいいよ。", en: "If you want to watch that soccer game, you should reserve a seat at least a month in advance." },
+            { id: "K040", cat: "4. 助動詞が中心の表現", ja: "この角に置けるように，あなたはもっと小さなベッドを買うべきだった。", en: "You should have bought a smaller bed so that you could put it in this corner." },
+
+            // --- 基礎構文 100: 5. 動詞が中心の表現 (K041~K055) ---
+            { id: "K041", cat: "5. 動詞が中心の表現", ja: "英語は国際語であり，世界中で使われている。", en: "English is an international language and is used all over the world." },
+            { id: "K042", cat: "5. 動詞が中心の表現", ja: "私は昨日，デパートでブラジル人に話しかけられた。", en: "I was spoken to by a Brazilian at a department store yesterday." },
+            { id: "K043", cat: "5. 動詞が中心の表現", ja: "古代，災害は神の怒りによって起こると考えられていた。", en: "In ancient times, it was thought that disasters were caused by the gods' anger." },
+            { id: "K044", cat: "5. 動詞が中心の表現", ja: "写真を撮るのは好きだが，撮られるのは好きではない。", en: "I like taking pictures, but I do not like having my picture taken." },
+            { id: "K045", cat: "5. 動詞が中心の表現", ja: "私の妻はいつも私に痩せるように言っている。", en: "My wife always tells me to lose weight." },
+            { id: "K046", cat: "5. 動詞が中心の表現", ja: "部屋を掃除するのを手伝ってくれませんか?", en: "Could you help me clean the room?" },
+            { id: "K047", cat: "5. 動詞が中心の表現", ja: "私が覚えている限り，父があんなに笑ったのは見たことがない。", en: "As far as I remember, I have never seen my father laugh so much." },
+            { id: "K048", cat: "5. 動詞が中心の表現", ja: "親は子どもを塾に行かせることはできるが，勉強するかどうかは本人次第である。", en: "Parents can make their children go to a cram school, but it is up to them whether they really study or not." },
+            { id: "K049", cat: "5. 動詞が中心の表現", ja: "この細い道をおいでになればその村に出ます。", en: "This narrow path will take you to the village." },
+            { id: "K050", cat: "5. 動詞が中心の表現", ja: "君はその事件に関係がないから心配する必要はない。", en: "You do not have to worry because you have nothing to do with the affair." },
+            { id: "K051", cat: "5. 動詞が中心の表現", ja: "彼女はそのニュースを聞いて泣きたい気分になった。", en: "When she heard the news, she felt like crying." },
+            { id: "K052", cat: "5. 動詞が中心の表現", ja: "日本では自動販売機のない生活は考えられないが，電力をこんなに浪費してもよいのだろうか。", en: "In Japan, we cannot imagine life without vending machines. However, I wonder if we should waste so much electricity." },
+            { id: "K053", cat: "5. 動詞が中心の表現", ja: "その映画は少なくとも2，3回見る価値がある。", en: "That movie is worth seeing at least two or three times." },
+            { id: "K054", cat: "5. 動詞が中心の表現", ja: "図書館まで乗せて行っていただけないでしょうか。", en: "Would you mind giving me a ride to the library?" },
+            { id: "K055", cat: "5. 動詞が中心の表現", ja: "先週，弟と一緒に近くの川へ釣りに行った。", en: "Last week, I went fishing at a nearby river with my brother." },
+
+            // --- 基礎構文 100: 6. 関係詞と間接疑問文 (K056~K065) ---
+            { id: "K056", cat: "6. 関係詞と間接疑問文", ja: "おすすめのレンタカーの会社はありますか?", en: "Are there any rental car companies that you can recommend?" },
+            { id: "K057", cat: "6. 関係詞と間接疑問文", ja: "来年の夏休み，まったく知らない国で少なくとも1か月過ごしてみたい。", en: "During the next summer vacation, I want to spend at least a month in a country that I know nothing about." },
+            { id: "K058", cat: "6. 関係詞と間接疑問文", ja: "彼は，私たちが会うことになっていたホテルへの道順を説明した。", en: "He told me how to get to the hotel where we were going to meet." },
+            { id: "K059", cat: "6. 関係詞と間接疑問文", ja: "本の読み方は人それぞれである。", en: "The way that people read books varies from person to person." },
+            { id: "K060", cat: "6. 関係詞と間接疑問文", ja: "大気中の二酸化炭素の量が増えていることが，地球温暖化を引き起こしている。", en: "The amount of CO2 in the atmosphere is increasing, which is causing global warming." },
+            { id: "K061", cat: "6. 関係詞と間接疑問文", ja: "高校を卒業するとすぐに，彼は叔父が農場を経営しているブラジルへ渡った。", en: "As soon as he graduated from high school, he went over to Brazil, where his uncle ran a farm." },
+            { id: "K062", cat: "6. 関係詞と間接疑問文", ja: "彼の小説は江戸時代の生活がどんなふうだったかを活き活きと描いている。", en: "His novel vividly describes what life was like in the Edo period." },
+            { id: "K063", cat: "6. 関係詞と間接疑問文", ja: "人間は言葉を使って自分の考えを述べ，意思を伝えあうことができる。", en: "Humans can use words to express what they think and communicate with each other." },
+            { id: "K064", cat: "6. 関係詞と間接疑問文", ja: "あのコンサートの感動は，とても言葉では表現できない。", en: "I cannot express in words how moving that concert was." },
+            { id: "K065", cat: "6. 関係詞と間接疑問文", ja: "この色あせた写真を見ると，必ず彼の義母を思い出す。", en: "Whenever I see this discolored picture, I remember his mother-in-law." },
+
+            // --- 基礎構文 100: 7. 目的・理由・否定・譲歩・仮定・比較など幅を広げる表現 (K066~K100) ---
+            { id: "K066", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "次回のドイツ大会でもっといい成績を残すにはどうしたらいいと思う?", en: "What do you think we should do in order to get better results in the next meet to be held in Germany?" },
+            { id: "K067", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "老人になってから寝込まないように，若いうちから定期的に運動をしなくてはいけない。", en: "You should exercise regularly when you are young so that you will not fall sick when you get old." },
+            { id: "K068", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "今朝いつも乗る電車に間に合わなかった。私の時計が5分遅れていたせいだった。", en: "This morning, I missed my usual train, because my watch was five minutes slow." },
+            { id: "K069", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "本に書いてあるからといって，何でもすぐに信用するな。", en: "Don't trust everything immediately just because it is written in books." },
+            { id: "K070", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "インターネットによって，私たちは世界中の人々と容易に交信できるようになった。", en: "Thanks to the internet, we can easily communicate with people all over the world." },
+            { id: "K071", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "彼は列車事故のために会合に行くことができなかった。", en: "The train accident prevented him from attending the meeting." },
+            { id: "K072", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "5月5日から6日まであなたが京都に滞在されると聞いて喜んでおります。", en: "I am happy to hear that you are going to stay in Kyoto from May 5 through May 6." },
+            { id: "K073", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "家がとても狭いから，外国人のお客様を招待するわけにはいきません。", en: "My house is so small that I cannot invite visitors from abroad." },
+            { id: "K074", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "どんなに夜ふかししても，朝7時までに起きなさい。", en: "Get up by seven in the morning, however late you stay up." },
+            { id: "K075", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "私はあまり食べないのに，半年で5キロも太ってしまった。", en: "Although I have not eaten much, I have put on five kilograms over the last half year." },
+            { id: "K076", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "多くの友達を持つことが，必ずしもあなたに幸せをもたらすわけではない。", en: "Having many friends does not always make you happy." },
+            { id: "K077", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "私はこの本の両方とも読んだが，どちらも面白くない。", en: "I have read both of these books before, but neither of them is interesting." },
+            { id: "K078", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "サンタクロースを見た人はいない。", en: "No one has ever seen Santa Claus." },
+            { id: "K079", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "ミツバチが私たちの日常生活でどのような役割を果たしているのかなど，私たちはめったに考えない。", en: "We hardly ever think about what role honeybees play in our daily lives." },
+            { id: "K080", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "荷物がたくさんあったので，飛行機ではなく船で行くことにした。", en: "I had a lot of baggage, so I decided to go by ship, instead of flying." },
+            { id: "K081", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "この作家は難しい言葉をたくさん使っているので，彼が何を言いたいのか理解に苦しむ。", en: "This writer uses many difficult words, so it is hard to understand what he wants to say." },
+            { id: "K082", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "言語は常に変化しているとよく言われるが，私たちは通常そうした変化に気づかない。", en: "It is often said that language is always changing, but we are usually unaware of its changes." },
+            { id: "K083", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "勉強しているうちに寝込んでしまったらしい。", en: "It seems that I fell asleep while studying." },
+            { id: "K084", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "大切なのはどう人生を生きるかであって，どれくらい生きるかではない。", en: "It is not how long you live but how you live that is important." },
+            { id: "K085", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "人は病気になって初めて健康のありがたさがわかる。", en: "It is not until you get sick that you realize how wonderful it is to stay healthy." },
+            { id: "K086", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "多くの人々は蛇口をひねれば水が出るということを当然とみなしている。", en: "Many people take it for granted that when they turn on a faucet, water comes out." },
+            { id: "K087", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "英語を学ぶ最善の方法は，できるだけたくさんの英文を読むことである。", en: "The best way to learn English is to read as much English as possible." },
+            { id: "K088", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "重要なのは，君が今すぐ彼の所へ戻ることだ。", en: "The important thing is for you to go back to him right away." },
+            { id: "K089", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "あなたは彼の所へ行って，私のこの手紙を手渡すだけでいいのです。", en: "All you have to do is to go to his place and hand him this letter from me." },
+            { id: "K090", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "私が君の立場にいたら，きっとこの計画を実行するでしょう。", en: "If I were in your place, I would surely carry out this plan." },
+            { id: "K091", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "もしあのとき私が彼のメールアドレスを知っていたら，彼と連絡を取っていたでしょう。", en: "If I had had his email address at that time, I would have gotten in touch with him." },
+            { id: "K092", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "地震や台風がなければ，日本は住みよい国なのだが。", en: "If it were not for earthquakes or typhoons, Japan would be a comfortable country to live in." },
+            { id: "K093", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "ライト (Wright) さんは，まるで日本人のように日本語を話す。", en: "Ms. Wright speaks Japanese as if she were Japanese." },
+            { id: "K094", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "若いときに楽器を1つ習っておけばよかったと思う。", en: "I wish I had learned how to play a musical instrument when I was young." },
+            { id: "K095", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "弟は2年前の私ほど背が高くない。", en: "My brother is not as tall as I was two years ago." },
+            { id: "K096", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "できるだけものをリサイクルするよう努めるべきだと思う。", en: "I believe that we should try to recycle as many things as possible." },
+            { id: "K097", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "授業は予想していたよりずっと難しい。", en: "The classes are far more difficult than I expected." },
+            { id: "K098", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "統計によれば，中国の人口は日本の11倍である。", en: "According to statistics, the population of China is 11 times as large as that of Japan." },
+            { id: "K099", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "フィッシングは米国では3番目に人気のあるスポーツだ。", en: "Fishing is the third most popular sport in the U.S." },
+            { id: "K100", cat: "7. 目的・理由・否定・譲歩・仮定・比較など", ja: "外国人と接する機会が増えれば増えるほど，外国語を習うことがますます必要になってくる。", en: "The more opportunities you have to meet people from abroad, the more necessary it is to learn foreign languages." },
+
+            // --- 論理表現 48: 1. 立場を表明する (R101~R104) ---
+            { id: "R101", cat: "【論理】1. 立場を表明する", ja: "私は，大学生はインターンシップをすべきだという考えに次の2つの理由で賛成だ。", en: "I agree with the idea that university students should do their internships for the following two reasons." },
+            { id: "R102", cat: "【論理】1. 立場を表明する", ja: "私は学生がスマートフォンを学校に持ち込むことに次の2つの理由で反対だ。", en: "I disagree with the idea that students should bring their smartphones to school for the following two reasons." },
+            { id: "R103", cat: "【論理】1. 立場を表明する", ja: "私は次の2つの理由でグローバル化が世界に利益をもたらすと思う。", en: "I believe that globalization will be beneficial to the world for the following two reasons." },
+            { id: "R104", cat: "【論理】1. 立場を表明する", ja: "私は次の理由で政府が英語を日本の第2公用語にすべきではないと思う。", en: "I do not believe that the government should make English the second official language of Japan for the following reasons." },
+
+            // --- 論理表現 48: 2. 利点と欠点を述べる (R105~R110) ---
+            { id: "R105", cat: "【論理】2. 利点と欠点を述べる", ja: "日本の首都を移転させることには利点と欠点がある。", en: "Moving the capital of Japan has both advantages and disadvantages." },
+            { id: "R106", cat: "【論理】2. 利点と欠点を述べる", ja: "留学の利点の1つは，他の文化についてもっと知ることができることだ。", en: "One advantage of studying abroad is that you can learn more about other cultures." },
+            { id: "R107", cat: "【論理】2. 利点と欠点を述べる", ja: "砂糖消費に対して新たな税を課すことの恩恵の1つは，それによって過剰な砂糖消費の危険性についてのメッセージを伝えることになることだ。", en: "One benefit of imposing a new tax on sugar consumption is that it would send a message about the danger of excessive sugar consumption." },
+            { id: "R108", cat: "【論理】2. 利点と欠点を述べる", ja: "ロボットペットを所有することの一番よいところの1つは，本当のペットより扱いやすいことだ。", en: "One of the best things about having robot pets is that they are easier to handle than real pets." },
+            { id: "R109", cat: "【論理】2. 利点と欠点を述べる", ja: "1人でご飯を食べることには，誰かと一緒にご飯を食べることにはない，いくつかの利点がある。", en: "Eating meals alone has several advantages over eating them with other people." },
+            { id: "R110", cat: "【論理】2. 利点と欠点を述べる", ja: "もちろん，ファーストフードを食べることには実際いくつかの問題点はあるが，私はその利点がそうした欠点を上回ると思う。", en: "Of course, eating fast food does have several downsides, but I believe that the advantages outweigh the disadvantages." },
+
+            // --- 論理表現 48: 3. 理由を述べる (R111~R116) ---
+            { id: "R111", cat: "【論理】3. 理由を述べる", ja: "テレワークは通勤しなくてもよいから都合がいい（テレワークは都合がよい。なぜなら通勤する手間を省いてくれるからだ）。", en: "Working from home is convenient because it saves people the trouble of commuting to work." },
+            { id: "R112", cat: "【論理】3. 理由を述べる", ja: "京都は豊かな歴史があるために，多くの世界遺産に恵まれている。", en: "Because of Kyoto's rich history, it is blessed with many World Heritage Sites." },
+            { id: "R113", cat: "【論理】3. 理由を述べる", ja: "書物のおかげで先人に学ぶことができる。", en: "Thanks to books, we can learn from people in the past." },
+            { id: "R114", cat: "【論理】3. 理由を述べる", ja: "海外から日本に来る旅行者がとても多いのでいくつかの問題が生じている。", en: "There are so many visitors to Japan from abroad that several problems have arisen." },
+            { id: "R115", cat: "【論理】3. 理由を述べる", ja: "喫煙は健康に悪いので，禁止されるべきだと思う。", en: "Since smoking is bad for your health, I believe that it must be prohibited." },
+            { id: "R116", cat: "【論理】3. 理由を述べる", ja: "私はその店がビニールの買い物袋を置いていないことに驚いた。", en: "I was surprised that the store did not have plastic shopping bags." },
+
+            // --- 論理表現 48: 4. 譲歩のあとに主張を述べる (R117~R120) ---
+            { id: "R117", cat: "【論理】4. 譲歩のあとに主張を述べる", ja: "一人暮らしは確かにお金がかかるが，そのお金をかけるだけの価値がある。", en: "It is true that living alone costs a lot, but it is worth the expense." },
+            { id: "R118", cat: "【論理】4. 譲歩のあとに主張を述べる", ja: "留学は有益かもしれないが，お金はたくさんかかる。", en: "Studying abroad may be beneficial, but it costs a large amount of money." },
+            { id: "R119", cat: "【論理】4. 譲歩のあとに主張を述べる", ja: "スマートフォンは便利かもしれないが，歩きスマホは使用者本人および周りの人に対して極めて危険になり得る。", en: "Smartphones may be useful. However, using them while walking can be very dangerous to their users and those around them." },
+            { id: "R120", cat: "【論理】4. 譲歩のあとに主張を述べる", ja: "確かに凶悪犯罪は許せない。しかし，だからといって死刑を正当化すべきだということを意味するわけではない。", en: "True, violent crimes cannot be forgiven. However, this does not mean that capital punishment should be justified." },
+
+            // --- 論理表現 48: 5. 具体例を述べる (R121~R123) ---
+            { id: "R121", cat: "【論理】5. 具体例を述べる", ja: "電子書籍は便利だ。例えば，紙の本より持ち運びが楽だ。", en: "Ebooks are convenient. For example, they are easier to carry than printed books." },
+            { id: "R122", cat: "【論理】5. 具体例を述べる", ja: "太陽光や風力といった再生可能エネルギーに切り替えなければならない。", en: "We need to switch to renewable energy such as solar power and wind power." },
+            { id: "R123", cat: "【論理】5. 具体例を述べる", ja: "私は次の理由でギャップイヤーを利用することは恩恵があると思う。第1に，大学が始まる前に，この1年の間，学生はさまざまな興味を探求できる。", en: "I believe that taking a gap year is beneficial for the following reasons. Firstly, during this year, students can explore different interests before beginning university." },
+
+            // --- 論理表現 48: 6. 対比する・類似点を述べる (R124~R126) ---
+            { id: "R124", cat: "【論理】6. 対比する・類似点を述べる", ja: "私はスマートフォンの最もよい点の1つはコミュニケーションのよりよい方法を提供している点だと思う。だが一方で，友人や家族と顔を合わせて話す機会を奪うことにもなり得る。", en: "I believe that one of the best things about smartphones is that they provide better ways to communicate with people. On the other hand, this can also deprive you of opportunities to talk with your friends or family face to face." },
+            { id: "R125", cat: "【論理】6. 対比する・類似点を述べる", ja: "辞書のページをめくるのは図書館をうろうろすることによく似ている。", en: "Turning pages of a dictionary is very similar to wandering around a library." },
+            { id: "R126", cat: "【論理】6. 対比する・類似点を述べる", ja: "優れた教育システムは学生が自らの学力を伸ばす機会を提供する。これは，能力別クラス編成（ランク分けシステム）にも当てはまる。", en: "Good educational systems provide students with opportunities to develop their academic ability. This is also the case with ranking systems." },
+
+            // --- 論理表現 48: 7. 相違点を述べる (R127~R129) ---
+            { id: "R127", cat: "【論理】7. 相違点を述べる", ja: "ボクシングは，ボクサーは脳の損傷に苦しむ可能性が高いという点で柔道とはまったく異なる。", en: "Boxing is totally different from judo in that boxers are very likely to suffer from brain damage." },
+            { id: "R128", cat: "【論理】7. 相違点を述べる", ja: "電子書籍と紙の本とではいくつかの違いがある。", en: "There are several differences between ebooks and printed books." },
+            { id: "R129", cat: "【論理】7. 相違点を述べる", ja: "電子辞書と違い，紙の辞書は使用するのに電気を必要としない。", en: "Unlike electronic dictionaries, printed ones do not need electricity to use." },
+
+            // --- 論理表現 48: 8. 結論を述べる (R130) ---
+            { id: "R130", cat: "【論理】8. 結論を述べる", ja: "上述した理由により，私は政府が民間の空き家を効果的に利用するため行動を起こすべきだと確信している。", en: "For the reasons mentioned above, I am convinced that the government should take action to use empty private houses effectively." },
+
+            // --- 論理表現 48: 9. グラフや表を説明する (R131~R139) ---
+            { id: "R131", cat: "【論理】9. グラフや表を説明する", ja: "このグラフは，2,000人の人々に幸せと感じているかどうかを尋ねた調査の結果を示している。", en: "This graph shows the result of the survey asking two thousand people whether they feel happy or not." },
+            { id: "R132", cat: "【論理】9. グラフや表を説明する", ja: "このグラフは，2020年にさまざまなオンラインの活動に参加したさまざまな年齢層におけるインターネットユーザーの割合を示している。", en: "This graph shows the percentages of internet users in different age groups who participated in various online activities in 2020." },
+            { id: "R133", cat: "【論理】9. グラフや表を説明する", ja: "婚姻率は成人のすべての年齢層で低下した。", en: "Marriage rates decreased for adults in all age groups." },
+            { id: "R134", cat: "【論理】9. グラフや表を説明する", ja: "全体として，和食を好きな日本人は調査された人々の68%を占めている。", en: "On the whole, Japanese people who like Japanese food account for 68 percent of the surveyed population." },
+            { id: "R135", cat: "【論理】9. グラフや表を説明する", ja: "その円グラフは2020年の日本の食料廃棄物の内訳を示している。その円グラフの一番大きな部分は家庭から出た廃棄物だ。", en: "The pie chart shows the breakdown of food waste in Japan in the year 2020. The largest part of the pie chart is waste from home." },
+            { id: "R136", cat: "【論理】9. グラフや表を説明する", ja: "男女別に関しては，和食が好きなのは男性は63%であるのに対して，女性は73%である。", en: "Regarding gender, 73 percent of women are fond of Japanese-style food compared to 63 percent of men." },
+            { id: "R137", cat: "【論理】9. グラフや表を説明する", ja: "空き家の全体数は，1993年から2013年の20年間で500万戸から800万戸に徐々に増加した。", en: "The total number of empty houses gradually increased from five million to eight million in the 20 years between 1993 and 2013." },
+            { id: "R138", cat: "【論理】9. グラフや表を説明する", ja: "この国では，1990年から2020年までの間で，1人あたりの二酸化炭素排出量が減少した。", en: "CO2 emissions per person decreased between 1990 and 2020 in this country." },
+            { id: "R139", cat: "【論理】9. グラフや表を説明する", ja: "6歳児の虫歯の本数は，ここ10年で平均70%増加した。", en: "The number of decayed teeth in six-year-old children has increased by 70 percent on average over the past 10 years." },
+
+            // --- 論理表現 48: 10. 尊敬する人・印象に残った経験などを述べる (R140~R143) ---
+            { id: "R140", cat: "【論理】10. 尊敬する人・印象に残った経験など", ja: "最も尊敬する人は，アフガニスタンの人々の生活を向上させることに全人生を捧げた中村哲医師だ。", en: "The person I respect most is Dr. Tetsu Nakamura, who dedicated all his life to improving the lives of Afghans." },
+            { id: "R141", cat: "【論理】10. 尊敬する人・印象に残った経験など", ja: "私の人生で最も印象に残っている人は，中学生のときに英語を教えてくれた花本先生だ。", en: "The person who has impressed me most in my life is Mr. Hanamoto, who taught me English when I was in junior high school." },
+            { id: "R142", cat: "【論理】10. 尊敬する人・印象に残った経験など", ja: "私が今までに経験した最も忘れられないことは，17歳のときイギリスへ修学旅行で行ったときのことだ。", en: "I had the most unforgettable experience of my life when I was on a school trip to the U.K. at the age of 17." },
+            { id: "R143", cat: "【論理】10. 尊敬する人・印象に残った経験など", ja: "私が今までにおかした最大の失敗の1つは12歳のときにピアノの稽古をやめたことだ。", en: "One of the greatest mistakes that I have ever made is giving up my piano lessons when I was 12." },
+
+            // --- 論理表現 48: 11. 希望や夢や実現困難な願望を述べる (R144~R148) ---
+            { id: "R144", cat: "【論理】11. 希望や夢や実現困難な願望を述べる", ja: "インドを訪れてみたい。", en: "I would like to visit India." },
+            { id: "R145", cat: "【論理】11. 希望や夢や実現困難な願望を述べる", ja: "ボランティアとして町の海岸の清掃をしたい。", en: "I would like to clean the beach in my town as a volunteer." },
+            { id: "R146", cat: "【論理】11. 希望や夢や実現困難な願望を述べる", ja: "タイムマシーンで過去に戻れるなら，父が今の私の年齢だった時に行くのにな。", en: "If I could use a time machine to travel back in time, I would go to the time when my father was the same age as I am now." },
+            { id: "R147", cat: "【論理】11. 希望や夢や実現困難な願望を述べる", ja: "もし100万円あれば，自分の部屋をリフォームするのにな。", en: "If I had one million yen, I would have my room renovated." },
+            { id: "R148", cat: "【論理】11. 希望や夢や実現困難な願望を述べる", ja: "もし私が自分の学校の校長先生なら，制服を廃止するのにな。", en: "If I were the principal of my school, I would abolish school uniforms." }
+        ];
+
+        // Ensure Japanese commas are normalized to "，"
+        const quizData = rawDataset.map(item => ({
+            ...item,
+            ja: item.ja.replace(/、/g, '，')
+        }));
+
+        // ==========================================
+        // 2. State & Persistent Storage
+        // ==========================================
+        const STORAGE_KEY = 'kiso_eisakubun_stats_v1';
+        let userStats = {}; // { "K001": { seen: 0, wrong: 0, mastered: false } }
+        let currentQueue = [];
+        let currentIndex = 0;
+        let sessionMistakes = [];
+        let isWaitingForNext = false;
+
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    userStats = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('Failed to load stats from localStorage:', e);
+            }
+            quizData.forEach(q => {
+                if (!userStats[q.id]) {
+                    userStats[q.id] = { seen: 0, wrong: 0, mastered: false };
+                }
+            });
+        }
+
+        function saveStats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userStats));
+            } catch (e) {
+                console.warn('Failed to save stats:', e);
+            }
+            updateDashboardStats();
+        }
+
+        function updateDashboardStats() {
+            let masteredCount = 0;
+            let wrongCount = 0;
+
+            quizData.forEach(q => {
+                const s = userStats[q.id];
+                if (s) {
+                    if (s.mastered) masteredCount++;
+                    else if (s.wrong > 0) wrongCount++;
+                }
+            });
+
+            const total = quizData.length;
+            document.getElementById('stat-mastered-count').textContent = `正解済: ${masteredCount} / ${total}`;
+            document.getElementById('stat-wrong-count').textContent = `要復習: ${wrongCount}問`;
+            document.getElementById('progress-bar-mastered').style.width = `${(masteredCount / total) * 100}%`;
+            document.getElementById('progress-bar-wrong').style.width = `${(wrongCount / total) * 100}%`;
+        }
+
+        // ==========================================
+        // 3. Text-to-Speech (Audio Feature)
+        // ==========================================
+        function speakEnglish(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.95; // 学習用に少しだけ聞き取りやすい速度
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ==========================================
+        // 4. DOM Elements & UI Helpers
+        // ==========================================
+        const screenMenu = document.getElementById('screen-menu');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResult = document.getElementById('screen-result');
+
+        const settingSection = document.getElementById('setting-section');
+        const settingRangeStart = document.getElementById('setting-range-start');
+        const settingRangeEnd = document.getElementById('setting-range-end');
+        const rangeError = document.getElementById('range-error');
+        const settingCount = document.getElementById('setting-count');
+        const settingMode = document.getElementById('setting-mode');
+
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizId = document.getElementById('quiz-id');
+        const quizCategory = document.getElementById('quiz-category');
+        const quizJa = document.getElementById('quiz-ja');
+        const quizHintBox = document.getElementById('quiz-hint-box');
+        const quizInput = document.getElementById('quiz-input');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDiffContainer = document.getElementById('feedback-diff-container');
+        const feedbackDiff = document.getElementById('feedback-diff');
+        const feedbackCorrectAnswer = document.getElementById('feedback-correct-answer');
+
+        function showScreen(screen) {
+            screenMenu.classList.add('hidden-screen');
+            screenQuiz.classList.add('hidden-screen');
+            screenResult.classList.add('hidden-screen');
+            screen.classList.remove('hidden-screen');
+            window.speechSynthesis && window.speechSynthesis.cancel();
+        }
+
+        function initRangeSelectors() {
+            settingRangeStart.innerHTML = '';
+            settingRangeEnd.innerHTML = '';
+            quizData.forEach((q, idx) => {
+                const optStart = document.createElement('option');
+                optStart.value = idx;
+                optStart.textContent = `${q.id}`;
+                settingRangeStart.appendChild(optStart);
+
+                const optEnd = document.createElement('option');
+                optEnd.value = idx;
+                optEnd.textContent = `${q.id}`;
+                if (idx === quizData.length - 1) optEnd.selected = true;
+                settingRangeEnd.appendChild(optEnd);
+            });
+        }
+
+        // Sync section preset with start/end dropdowns
+        settingSection.addEventListener('change', () => {
+            const val = settingSection.value;
+            if (val === 'all') {
+                settingRangeStart.value = 0;
+                settingRangeEnd.value = quizData.length - 1;
+            } else {
+                const [startId, endId] = val.split('-');
+                const sIdx = quizData.findIndex(q => q.id === startId);
+                const eIdx = quizData.findIndex(q => q.id === endId);
+                if (sIdx !== -1 && eIdx !== -1) {
+                    settingRangeStart.value = sIdx;
+                    settingRangeEnd.value = eIdx;
+                }
+            }
+            rangeError.classList.add('hidden');
+        });
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function generateQueue(startIdx, endIdx, countStr, mode) {
+            let pool = quizData.slice(startIdx, endIdx + 1);
+
+            if (mode === 'random') {
+                pool = shuffleArray(pool);
+            } else if (mode === 'weakness') {
+                pool = shuffleArray(pool);
+                pool.sort((a, b) => {
+                    const sA = userStats[a.id];
+                    const sB = userStats[b.id];
+                    // 1. 未マスターで間違えた回数が多い順
+                    const scoreA = (!sA.mastered && sA.wrong > 0) ? (100 + sA.wrong) : (sA.seen === 0 ? 50 : 0);
+                    const scoreB = (!sB.mastered && sB.wrong > 0) ? (100 + sB.wrong) : (sB.seen === 0 ? 50 : 0);
+                    if (scoreB !== scoreA) return scoreB - scoreA;
+                    // 2. 出題回数が少ない順
+                    return sA.seen - sB.seen;
+                });
+            }
+
+            const count = countStr === 'all' ? pool.length : parseInt(countStr, 10);
+            return pool.slice(0, Math.min(count, pool.length));
+        }
+
+        // ==========================================
+        // 5. Quiz Logic & Word-Level Diff Highlight
+        // ==========================================
+        function buildHintText(sentence) {
+            const words = sentence.split(' ');
+            const masked = words.map(w => {
+                // Keep leading/trailing punctuation visible for clarity, mask letters after the 1st
+                const match = w.match(/^([^a-zA-Z0-9]*)([a-zA-Z0-9])([a-zA-Z0-9'-]*)([^a-zA-Z0-9]*)$/);
+                if (!match) return w;
+                const [, pre, first, rest, post] = match;
+                return pre + first + '_'.repeat(rest.length) + post;
+            });
+            return `【全 ${words.length} 語】 ${masked.join(' ')}`;
+        }
+
+        function generateWordDiffHTML(userStr, correctStr) {
+            if (!userStr) return '<span class="text-red-600 italic">(未入力)</span>';
+            const userWords = userStr.split(/\s+/);
+            const correctWords = correctStr.split(/\s+/);
+            const maxLen = Math.max(userWords.length, correctWords.length);
+            let htmlParts = [];
+
+            for (let i = 0; i < maxLen; i++) {
+                const uWord = userWords[i];
+                const cWord = correctWords[i];
+                if (uWord === undefined) {
+                    htmlParts.push(`<span class="bg-amber-100 text-amber-800 px-1 rounded border border-amber-300 text-xs">[抜け]</span>`);
+                } else if (uWord === cWord) {
+                    htmlParts.push(`<span class="text-emerald-700">${escapeHtml(uWord)}</span>`);
+                } else {
+                    htmlParts.push(`<span class="bg-red-100 text-red-700 font-bold underline decoration-red-500 px-1 rounded">${escapeHtml(uWord)}</span>`);
+                }
+            }
+            return htmlParts.join(' ');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#039;");
+        }
+
+        function startQuizWithQueue(queue) {
+            if (!queue || queue.length === 0) return;
+            currentQueue = queue;
+            currentIndex = 0;
+            sessionMistakes = [];
+            showScreen(screenQuiz);
+            loadQuestion();
+        }
+
+        function startQuiz() {
+            const startIdx = parseInt(settingRangeStart.value, 10);
+            const endIdx = parseInt(settingRangeEnd.value, 10);
+
+            if (startIdx > endIdx) {
+                rangeError.classList.remove('hidden');
+                return;
+            }
+            rangeError.classList.add('hidden');
+
+            const queue = generateQueue(startIdx, endIdx, settingCount.value, settingMode.value);
+            startQuizWithQueue(queue);
+        }
+
+        function loadQuestion() {
+            isWaitingForNext = false;
+            const q = currentQueue[currentIndex];
+            userStats[q.id].seen += 1;
+            saveStats();
+
+            quizProgress.textContent = `${currentIndex + 1} / ${currentQueue.length}`;
+            quizId.textContent = q.id;
+            quizCategory.textContent = q.cat;
+            quizJa.textContent = q.ja;
+
+            quizHintBox.classList.add('hidden');
+            quizHintBox.textContent = buildHintText(q.en);
+
+            quizInput.value = '';
+            quizInput.disabled = false;
+            quizInput.focus();
+
+            quizFeedback.classList.add('hidden');
+            document.getElementById('btn-check').classList.remove('hidden');
+            document.getElementById('btn-next').classList.add('hidden');
+        }
+
+        function checkAnswer() {
+            if (isWaitingForNext) return;
+
+            const q = currentQueue[currentIndex];
+            // Normalize multiple internal spaces to single space and trim ends
+            const userAnswer = quizInput.value.trim().replace(/\s+/g, ' ');
+            const correctAnswer = q.en;
+
+            const isCorrect = (userAnswer === correctAnswer);
+
+            quizInput.disabled = true;
+            quizFeedback.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'bg-emerald-50', 'border-emerald-200');
+            feedbackTitle.classList.remove('text-red-700', 'text-emerald-700');
+
+            if (isCorrect) {
+                userStats[q.id].mastered = true;
+                quizFeedback.classList.add('bg-emerald-50', 'border-emerald-200');
+                feedbackTitle.classList.add('text-emerald-700');
+                feedbackTitle.textContent = "〇 正解！一字一句完璧です";
+                feedbackDiffContainer.classList.add('hidden');
+            } else {
+                userStats[q.id].wrong += 1;
+                userStats[q.id].mastered = false;
+                sessionMistakes.push({ q: q, user: userAnswer });
+
+                quizFeedback.classList.add('bg-red-50', 'border-red-200');
+                feedbackTitle.classList.add('text-red-700');
+                feedbackTitle.textContent = "× 不正解";
+                feedbackDiffContainer.classList.remove('hidden');
+                feedbackDiff.innerHTML = generateWordDiffHTML(userAnswer, correctAnswer);
+            }
+
+            saveStats();
+            feedbackCorrectAnswer.textContent = correctAnswer;
+
+            document.getElementById('btn-check').classList.add('hidden');
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.remove('hidden');
+            isWaitingForNext = true;
+            btnNext.focus();
+        }
+
+        function goNext() {
+            currentIndex++;
+            if (currentIndex < currentQueue.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            showScreen(screenResult);
+
+            const total = currentQueue.length;
+            const mistakes = sessionMistakes.length;
+            const score = total - mistakes;
+
+            document.getElementById('result-score').textContent = `${score} / ${total} 問 正解`;
+
+            const mistakesList = document.getElementById('mistakes-list');
+            const mistakesTitle = document.getElementById('mistakes-title');
+            const btnRetryMistakes = document.getElementById('btn-retry-mistakes');
+            mistakesList.innerHTML = '';
+
+            if (mistakes === 0) {
+                mistakesTitle.innerHTML = `<span>全問正解！素晴らしい仕上がりです</span>`;
+                btnRetryMistakes.classList.add('hidden');
+            } else {
+                mistakesTitle.innerHTML = `<span>間違えた問題の復習（${mistakes}問）</span>`;
+                btnRetryMistakes.classList.remove('hidden');
+
+                sessionMistakes.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = "bg-stone-50 p-3.5 rounded-lg border border-stone-200";
+                    li.innerHTML = `
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white bg-[#b83b3a] px-2 py-0.5 rounded">${item.q.id}</span>
+                            <button type="button" class="speak-item-btn text-xs font-bold text-stone-600 hover:text-[#b83b3a] flex items-center gap-1 bg-white px-2 py-0.5 rounded border border-stone-300" data-en="${escapeHtml(item.q.en)}">
+                                🔊 音声
+                            </button>
+                        </div>
+                        <div class="font-bold text-sm text-[#1c1917] mb-1.5">${escapeHtml(item.q.ja)}</div>
+                        <div class="text-xs font-mono text-red-600 line-through mb-1">${escapeHtml(item.user || "(未入力)")}</div>
+                        <div class="text-xs sm:text-sm font-mono font-bold text-emerald-800">${escapeHtml(item.q.en)}</div>
+                    `;
+                    mistakesList.appendChild(li);
+                });
+
+                mistakesList.querySelectorAll('.speak-item-btn').forEach(btn => {
+                    btn.addEventListener('click', () => speakEnglish(btn.getAttribute('data-en')));
+                });
+            }
+        }
+
+        // ==========================================
+        // 6. Reference List Modal Logic
+        // ==========================================
+        const modalList = document.getElementById('modal-list');
+        const listSearch = document.getElementById('list-search');
+        const listFilter = document.getElementById('list-filter');
+        const listContainer = document.getElementById('list-container');
+
+        function renderReferenceList() {
+            const query = listSearch.value.trim().toLowerCase();
+            const filter = listFilter.value;
+
+            const filtered = quizData.filter(q => {
+                if (filter === 'K' && !q.id.startsWith('K')) return false;
+                if (filter === 'R' && !q.id.startsWith('R')) return false;
+                if (filter === 'wrong') {
+                    const s = userStats[q.id];
+                    if (!s || s.mastered || s.wrong === 0) return false;
+                }
+                if (query) {
+                    return q.id.toLowerCase().includes(query) ||
+                           q.ja.toLowerCase().includes(query) ||
+                           q.en.toLowerCase().includes(query) ||
+                           q.cat.toLowerCase().includes(query);
+                }
+                return true;
+            });
+
+            listContainer.innerHTML = '';
+            if (filtered.length === 0) {
+                listContainer.innerHTML = '<p class="text-center text-stone-400 text-sm py-8">該当する例文が見つかりませんでした。</p>';
+                return;
+            }
+
+            filtered.forEach(q => {
+                const s = userStats[q.id] || { seen: 0, wrong: 0, mastered: false };
+                let statusBadge = '<span class="text-[10px] bg-stone-200 text-stone-600 px-2 py-0.5 rounded">未学習</span>';
+                if (s.mastered) {
+                    statusBadge = '<span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">正解済</span>';
+                } else if (s.wrong > 0) {
+                    statusBadge = `<span class="text-[10px] bg-red-100 text-[#b83b3a] font-bold px-2 py-0.5 rounded">要復習 (${s.wrong}回ミス)</span>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'bg-white p-3.5 rounded-lg border border-stone-200 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white bg-[#b83b3a] px-2 py-0.5 rounded">${q.id}</span>
+                            <span class="text-xs text-stone-500 font-medium">${escapeHtml(q.cat)}</span>
+                            ${statusBadge}
+                        </div>
+                        <button type="button" class="modal-speak-btn text-xs font-bold text-[#1c1917] hover:text-[#b83b3a] bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-full transition flex items-center gap-1" data-en="${escapeHtml(q.en)}">
+                            🔊 音声再生
+                        </button>
+                    </div>
+                    <p class="text-sm font-bold text-[#1c1917] mb-1">${escapeHtml(q.ja)}</p>
+                    <p class="text-xs sm:text-sm font-mono text-stone-700">${escapeHtml(q.en)}</p>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            listContainer.querySelectorAll('.modal-speak-btn').forEach(btn => {
+                btn.addEventListener('click', () => speakEnglish(btn.getAttribute('data-en')));
+            });
+        }
+
+        // ==========================================
+        // 7. Event Listeners
+        // ==========================================
+        document.getElementById('btn-start').addEventListener('click', startQuiz);
+        document.getElementById('btn-check').addEventListener('click', checkAnswer);
+        document.getElementById('btn-next').addEventListener('click', goNext);
+        document.getElementById('btn-home').addEventListener('click', () => showScreen(screenMenu));
+        document.getElementById('btn-quit').addEventListener('click', () => showScreen(screenMenu));
+
+        document.getElementById('btn-retry-mistakes').addEventListener('click', () => {
+            const mistakeQuestions = sessionMistakes.map(m => m.q);
+            startQuizWithQueue(mistakeQuestions);
+        });
+
+        document.getElementById('btn-hint').addEventListener('click', () => {
+            quizHintBox.classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-speak').addEventListener('click', () => {
+            const q = currentQueue[currentIndex];
+            if (q) speakEnglish(q.en);
+        });
+
+        // Enter key in textarea: Submit or Next (Shift+Enter allows newline if needed)
+        quizInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!isWaitingForNext) {
+                    checkAnswer();
+                } else {
+                    goNext();
+                }
+            }
+        });
+
+        // Modal controls
+        document.getElementById('btn-open-list').addEventListener('click', () => {
+            renderReferenceList();
+            modalList.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-list').addEventListener('click', () => {
+            modalList.classList.add('hidden');
+            window.speechSynthesis && window.speechSynthesis.cancel();
+        });
+        modalList.addEventListener('click', (e) => {
+            if (e.target === modalList) {
+                modalList.classList.add('hidden');
+                window.speechSynthesis && window.speechSynthesis.cancel();
+            }
+        });
+        listSearch.addEventListener('input', renderReferenceList);
+        listFilter.addEventListener('change', renderReferenceList);
+
+        // Reset Stats Controls (Custom inline confirmation)
+        const resetBanner = document.getElementById('reset-banner');
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+            resetBanner.classList.remove('hidden');
+        });
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+            resetBanner.classList.add('hidden');
+        });
+        document.getElementById('btn-reset-execute').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            userStats = {};
+            loadStats();
+            updateDashboardStats();
+            resetBanner.classList.add('hidden');
+        });
+
+        // Initialize App
+        loadStats();
+        initRangeSelectors();
+        updateDashboardStats();
+    </script>
+</body>
+</html>
